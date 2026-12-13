@@ -1,0 +1,286 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HATHHAJ | Wedding Invitation</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Georgia, serif;
+  background: #f8f1e7;
+  color: #604638;
+  text-align: center;
+}
+
+.cover {
+  min-height: 100vh;
+  padding: 30px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(145deg, #f9f2e8, #e9d6c0);
+}
+
+.top-text {
+  letter-spacing: 5px;
+  font-size: 11px;
+  color: #97765d;
+}
+
+.flower {
+  font-size: 42px;
+  margin: 25px;
+  color: #a77b55;
+}
+
+h1 {
+  font-size: 43px;
+  font-weight: normal;
+  letter-spacing: 3px;
+}
+
+.subtitle {
+  font-style: italic;
+  font-size: 22px;
+  color: #a77b55;
+  margin: 15px;
+}
+
+button {
+  border: none;
+  background: #795747;
+  color: white;
+  padding: 14px 28px;
+  border-radius: 30px;
+  font-family: Georgia, serif;
+  font-size: 15px;
+  margin-top: 28px;
+  cursor: pointer;
+}
+
+.invitation {
+  display: none;
+  padding: 55px 20px;
+  min-height: 100vh;
+}
+
+.invitation.show {
+  display: block;
+}
+
+.line {
+  width: 65px;
+  height: 1px;
+  background: #b08a68;
+  margin: 25px auto;
+}
+
+h2 {
+  font-size: 27px;
+  font-weight: normal;
+  margin: 18px 0;
+}
+
+.names {
+  font-size: 35px;
+  line-height: 1.5;
+  letter-spacing: 1px;
+}
+
+.amp {
+  font-size: 27px;
+  font-style: italic;
+  color: #b08a68;
+  margin: 10px;
+}
+
+.message {
+  font-size: 16px;
+  line-height: 1.9;
+  margin: 20px auto;
+}
+
+.event {
+  max-width: 430px;
+  margin: 35px auto;
+  padding: 30px 15px;
+  border: 1px solid #c7a98b;
+  background: rgba(255,255,255,0.25);
+}
+
+.event h2 {
+  color: #90694d;
+}
+
+.event p {
+  line-height: 2;
+  font-size: 16px;
+}
+
+.map-button {
+  display: inline-block;
+  text-decoration: none;
+  background: #795747;
+  color: white;
+  padding: 12px 23px;
+  border-radius: 30px;
+  margin-top: 20px;
+  font-size: 14px;
+}
+
+.footer {
+  margin-top: 45px;
+  letter-spacing: 4px;
+  font-size: 13px;
+}
+
+</style>
+</head>
+
+<body>
+
+<section class="cover" id="cover">
+
+  <div class="top-text">YOU ARE CORDIALLY INVITED</div>
+
+  <div class="flower">❀</div>
+
+  <h1>HATHHAJ</h1>
+
+  <div class="subtitle">Wedding Invitation</div>
+
+  <div class="line"></div>
+
+  <p>Two hearts, one beautiful journey.</p>
+
+  <button onclick="openInvitation()">
+    Open Invitation ♡
+  </button>
+
+</section>
+
+
+<section class="invitation" id="invitation">
+
+  <div class="top-text">WITH LOVE & BLESSINGS</div>
+
+  <div class="flower">❀</div>
+
+  <p class="message">
+    Together with our families,<br>
+    we joyfully invite you to celebrate
+  </p>
+
+  <h2>Our Wedding</h2>
+
+  <div class="line"></div>
+
+  <div class="names">Vaja Hath</div>
+
+  <div class="amp">&</div>
+
+  <div class="names">Haj Harisha</div>
+
+  <div class="line"></div>
+
+  <p class="message">
+    As we begin a beautiful new chapter<br>
+    of love and togetherness,<br>
+    your presence and blessings<br>
+    would mean the world to us.
+  </p>
+
+
+  <div class="event">
+
+    <div class="flower">❀</div>
+
+    <h2>NIKKAH CEREMONY</h2>
+
+    <div class="line"></div>
+
+    <p>
+      <strong>Date</strong><br>
+      27 May 2027
+    </p>
+
+    <p>
+      <strong>Time</strong><br>
+      6:00 PM
+    </p>
+
+    <p>
+      <strong>Venue</strong><br>
+      Syed Sirajuddeen Dargah
+    </p>
+
+    <a class="map-button"
+       href="https://maps.app.goo.gl/n6ogq5YyVsViVJbD6?g_st=ac"
+       target="_blank">
+       View Venue on Google Maps
+    </a>
+
+  </div>
+
+
+  <div class="event">
+
+    <div class="flower">❀</div>
+
+    <h2>VALIMA CELEBRATION</h2>
+
+    <div class="line"></div>
+
+    <p>
+      <strong>Date</strong><br>
+      28 May 2027
+    </p>
+
+    <p>
+      <strong>Time</strong><br>
+      2:00 PM
+    </p>
+
+    <p>
+      We look forward to celebrating<br>
+      this special occasion with you.
+    </p>
+
+  </div>
+
+
+  <p class="message">
+    Your presence is our greatest gift.<br>
+    Keep us in your prayers. ♡
+  </p>
+
+  <div class="line"></div>
+
+  <div class="footer">
+    HATHHAJ DIARIES
+  </div>
+
+  <div class="flower">❀</div>
+
+</section>
+
+
+<script>
+function openInvitation() {
+  document.getElementById("cover").style.display = "none";
+  document.getElementById("invitation").classList.add("show");
+  window.scrollTo(0, 0);
+}
+</script>
+
+</body>
+</html>
