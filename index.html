@@ -4,281 +4,347 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>HATHHAJ | Wedding Invitation</title>
+<title>HATHHAJ DIARIES | Wedding Invitation</title>
 
 <style>
 * {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
 
 body {
-  font-family: Georgia, serif;
-  background: #f8f1e7;
-  color: #604638;
-  text-align: center;
+    font-family: "Times New Roman", serif;
+    background: #f4eee2;
+    color: #174b3c;
+    text-align: center;
 }
 
 .cover {
-  min-height: 100vh;
-  padding: 30px 20px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  background: linear-gradient(145deg, #f9f2e8, #e9d6c0);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
+    background: radial-gradient(circle, #fffaf0, #e9dfcc);
 }
 
-.top-text {
-  letter-spacing: 5px;
-  font-size: 11px;
-  color: #97765d;
+.brand {
+    font-size: 15px;
+    letter-spacing: 5px;
+    margin-bottom: 35px;
+    color: #174b3c;
 }
 
-.flower {
-  font-size: 42px;
-  margin: 25px;
-  color: #a77b55;
+.tap-text {
+    font-size: 16px;
+    letter-spacing: 2px;
+    margin-top: 30px;
+    color: #765b2e;
 }
 
-h1 {
-  font-size: 43px;
-  font-weight: normal;
-  letter-spacing: 3px;
+.envelope {
+    position: relative;
+    width: 290px;
+    height: 195px;
+    cursor: pointer;
+    perspective: 1000px;
+    filter: drop-shadow(0 15px 14px rgba(75, 53, 20, 0.2));
 }
 
-.subtitle {
-  font-style: italic;
-  font-size: 22px;
-  color: #a77b55;
-  margin: 15px;
+.envelope-back {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, #d8b66e, #f5dfa0, #b68a3e);
+    border-radius: 5px;
 }
 
-button {
-  border: none;
-  background: #795747;
-  color: white;
-  padding: 14px 28px;
-  border-radius: 30px;
-  font-family: Georgia, serif;
-  font-size: 15px;
-  margin-top: 28px;
-  cursor: pointer;
+.letter {
+    position: absolute;
+    width: 88%;
+    height: 88%;
+    left: 6%;
+    top: 5%;
+    background: #fffaf0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    transition: transform 1s ease;
+    z-index: 2;
+    color: #174b3c;
+}
+
+.letter span {
+    font-size: 13px;
+    letter-spacing: 3px;
+}
+
+.letter strong {
+    font-size: 27px;
+    margin-top: 12px;
+}
+
+.flap {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 0;
+    border-left: 145px solid transparent;
+    border-right: 145px solid transparent;
+    border-top: 112px solid #e5c47b;
+    transform-origin: top;
+    transition: transform 0.8s ease;
+    z-index: 5;
+}
+
+.front {
+    position: absolute;
+    bottom: 0;
+    width: 0;
+    height: 0;
+    border-left: 145px solid transparent;
+    border-right: 145px solid transparent;
+    border-bottom: 105px solid #c59b50;
+    z-index: 4;
+}
+
+.seal {
+    position: absolute;
+    top: 83px;
+    left: 119px;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 25%, #fff0bb, #bd8d3e 70%);
+    border: 2px solid #f8e6b4;
+    color: #fff9e9;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 23px;
+    z-index: 6;
+    transition: opacity 0.4s ease;
+}
+
+.envelope.open .flap {
+    transform: rotateX(180deg);
+    z-index: 1;
+}
+
+.envelope.open .letter {
+    transform: translateY(-115px);
+    z-index: 7;
+}
+
+.envelope.open .seal {
+    opacity: 0;
 }
 
 .invitation {
-  display: none;
-  padding: 55px 20px;
-  min-height: 100vh;
+    display: none;
+    min-height: 100vh;
+    padding: 45px 20px;
+    background: #f4eee2;
 }
 
 .invitation.show {
-  display: block;
+    display: block;
+    animation: fadeIn 1.2s ease;
 }
 
-.line {
-  width: 65px;
-  height: 1px;
-  background: #b08a68;
-  margin: 25px auto;
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
 }
 
-h2 {
-  font-size: 27px;
-  font-weight: normal;
-  margin: 18px 0;
+.invite-card {
+    max-width: 550px;
+    margin: auto;
+    padding: 35px 22px;
+    border: 1px solid #b99a60;
+    outline: 1px solid #b99a60;
+    outline-offset: 6px;
+    background: #fffaf0;
+}
+
+.small-heading {
+    letter-spacing: 4px;
+    font-size: 13px;
+    color: #96723b;
 }
 
 .names {
-  font-size: 35px;
-  line-height: 1.5;
-  letter-spacing: 1px;
+    font-size: clamp(34px, 8vw, 48px);
+    font-weight: normal;
+    margin: 25px 0;
+    color: #174b3c;
 }
 
 .amp {
-  font-size: 27px;
-  font-style: italic;
-  color: #b08a68;
-  margin: 10px;
+    display: block;
+    font-size: 25px;
+    color: #b18a49;
+    margin: 8px;
 }
 
 .message {
-  font-size: 16px;
-  line-height: 1.9;
-  margin: 20px auto;
+    font-size: 18px;
+    line-height: 1.8;
+    color: #66563d;
+    margin: 20px auto;
 }
 
-.event {
-  max-width: 430px;
-  margin: 35px auto;
-  padding: 30px 15px;
-  border: 1px solid #c7a98b;
-  background: rgba(255,255,255,0.25);
+.divider {
+    width: 90px;
+    height: 1px;
+    background: #b99a60;
+    margin: 25px auto;
 }
 
-.event h2 {
-  color: #90694d;
+.event-card {
+    margin-top: 28px;
+    padding: 25px 15px;
+    border-top: 1px solid #d5c29d;
+    border-bottom: 1px solid #d5c29d;
 }
 
-.event p {
-  line-height: 2;
-  font-size: 16px;
+.event-card h2 {
+    font-size: 25px;
+    font-weight: normal;
+    color: #174b3c;
+    margin-bottom: 18px;
+}
+
+.event-card p {
+    font-size: 17px;
+    line-height: 1.9;
+    color: #66563d;
+}
+
+.event-date {
+    font-size: 23px !important;
+    color: #98753e !important;
+    margin: 10px 0;
 }
 
 .map-button {
-  display: inline-block;
-  text-decoration: none;
-  background: #795747;
-  color: white;
-  padding: 12px 23px;
-  border-radius: 30px;
-  margin-top: 20px;
-  font-size: 14px;
+    display: inline-block;
+    margin-top: 20px;
+    padding: 12px 25px;
+    background: #174b3c;
+    color: #fffaf0;
+    text-decoration: none;
+    letter-spacing: 1px;
+    border-radius: 3px;
 }
 
 .footer {
-  margin-top: 45px;
-  letter-spacing: 4px;
-  font-size: 13px;
+    margin-top: 35px;
+    font-size: 14px;
+    letter-spacing: 3px;
+    color: #98753e;
 }
-
 </style>
 </head>
 
 <body>
 
 <section class="cover" id="cover">
+    <div class="brand">HATHHAJ DIARIES</div>
 
-  <div class="top-text">YOU ARE CORDIALLY INVITED</div>
+    <div class="envelope" id="envelope" onclick="openEnvelope()">
+        <div class="envelope-back"></div>
 
-  <div class="flower">❀</div>
+        <div class="letter">
+            <span>WEDDING INVITATION</span>
+            <strong>H & H</strong>
+        </div>
 
-  <h1>HATHHAJ</h1>
+        <div class="flap"></div>
+        <div class="front"></div>
+        <div class="seal">H</div>
+    </div>
 
-  <div class="subtitle">Wedding Invitation</div>
-
-  <div class="line"></div>
-
-  <p>Two hearts, one beautiful journey.</p>
-
-  <button onclick="openInvitation()">
-    Open Invitation ♡
-  </button>
-
+    <p class="tap-text">TAP TO OPEN</p>
 </section>
-
 
 <section class="invitation" id="invitation">
+    <div class="invite-card">
 
-  <div class="top-text">WITH LOVE & BLESSINGS</div>
+        <p class="small-heading">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
 
-  <div class="flower">❀</div>
+        <div class="divider"></div>
 
-  <p class="message">
-    Together with our families,<br>
-    we joyfully invite you to celebrate
-  </p>
+        <p class="small-heading">WITH THE BLESSINGS OF ALLAH</p>
 
-  <h2>Our Wedding</h2>
+        <p class="message">
+            Together with our families,<br>
+            we warmly invite you to celebrate<br>
+            our special occasion.
+        </p>
 
-  <div class="line"></div>
+        <h1 class="names">
+            Vaja Hath
+            <span class="amp">&</span>
+            Haj Harisha
+        </h1>
 
-  <div class="names">Vaja Hath</div>
+        <div class="divider"></div>
 
-  <div class="amp">&</div>
+        <p class="small-heading">THE WEDDING CELEBRATION</p>
 
-  <div class="names">Haj Harisha</div>
+        <div class="event-card">
+            <h2>NIKAH</h2>
+            <p class="event-date">27 . 05 . 2027</p>
+            <p>Thursday</p>
+            <p>Time: 6:00 PM</p>
+            <p>Venue: Syed Sirajuddeen Dargah</p>
 
-  <div class="line"></div>
+            <a class="map-button"
+               href="https://maps.app.goo.gl/n6ogq5YyVsViVJbD6?g_st=ac"
+               target="_blank">
+               VIEW LOCATION
+            </a>
+        </div>
 
-  <p class="message">
-    As we begin a beautiful new chapter<br>
-    of love and togetherness,<br>
-    your presence and blessings<br>
-    would mean the world to us.
-  </p>
+        <div class="event-card">
+            <h2>VALIMA</h2>
+            <p class="event-date">28 . 05 . 2027</p>
+            <p>Friday</p>
+            <p>Time: 2:00 PM</p>
+        </div>
 
+        <div class="divider"></div>
 
-  <div class="event">
+        <p class="message">
+            Your presence and blessings<br>
+            will make our celebration special.
+        </p>
 
-    <div class="flower">❀</div>
+        <div class="footer">
+            HATHHAJ DIARIES
+        </div>
 
-    <h2>NIKKAH CEREMONY</h2>
-
-    <div class="line"></div>
-
-    <p>
-      <strong>Date</strong><br>
-      27 May 2027
-    </p>
-
-    <p>
-      <strong>Time</strong><br>
-      6:00 PM
-    </p>
-
-    <p>
-      <strong>Venue</strong><br>
-      Syed Sirajuddeen Dargah
-    </p>
-
-    <a class="map-button"
-       href="https://maps.app.goo.gl/n6ogq5YyVsViVJbD6?g_st=ac"
-       target="_blank">
-       View Venue on Google Maps
-    </a>
-
-  </div>
-
-
-  <div class="event">
-
-    <div class="flower">❀</div>
-
-    <h2>VALIMA CELEBRATION</h2>
-
-    <div class="line"></div>
-
-    <p>
-      <strong>Date</strong><br>
-      28 May 2027
-    </p>
-
-    <p>
-      <strong>Time</strong><br>
-      2:00 PM
-    </p>
-
-    <p>
-      We look forward to celebrating<br>
-      this special occasion with you.
-    </p>
-
-  </div>
-
-
-  <p class="message">
-    Your presence is our greatest gift.<br>
-    Keep us in your prayers. ♡
-  </p>
-
-  <div class="line"></div>
-
-  <div class="footer">
-    HATHHAJ DIARIES
-  </div>
-
-  <div class="flower">❀</div>
-
+    </div>
 </section>
 
-
 <script>
-function openInvitation() {
-  document.getElementById("cover").style.display = "none";
-  document.getElementById("invitation").classList.add("show");
-  window.scrollTo(0, 0);
+function openEnvelope() {
+    const envelope = document.getElementById("envelope");
+    const invitation = document.getElementById("invitation");
+
+    if (envelope.classList.contains("open")) return;
+
+    envelope.classList.add("open");
+
+    setTimeout(function() {
+        document.getElementById("cover").style.display = "none";
+        invitation.classList.add("show");
+        window.scrollTo(0, 0);
+    }, 1300);
 }
 </script>
 
